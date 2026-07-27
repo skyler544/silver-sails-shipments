@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const appName = 'Silver Sails Shipments';
+    const appName = 'Silver Sails Shipments';
 </script>
 
 <template>
