@@ -22,3 +22,6 @@ shell:
 
 migrate:
 	$(COMPOSE) run --rm app php artisan migrate
+
+frontend:
+	pnpm dev
