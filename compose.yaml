@@ -31,7 +31,7 @@ services:
       "
 
   postgres:
-    image: docker.io/library/postgres:17-alpine
+    image: docker.io/library/postgres:alpine
     environment:
       POSTGRES_DB: silver_sails_shipments
       POSTGRES_USER: silver_sails
@@ -39,7 +39,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres-data:/var/lib/postgresql/data:z
+      - postgres-data:/var/lib/postgresql:z
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U silver_sails -d silver_sails_shipments"]
       interval: 5s
