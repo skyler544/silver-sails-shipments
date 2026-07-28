@@ -14,9 +14,9 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::factory()->create([
-            'username' => 'admin',
-            'password' => 'silversails',
-        ]);
+        User::query()->updateOrCreate(
+            ['username' => 'admin'],
+            ['password' => 'silversails']
+        );
     }
 }
