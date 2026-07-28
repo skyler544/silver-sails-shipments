@@ -29,5 +29,8 @@ seed: migrate
 fresh:
 	$(COMPOSE) run --rm app php artisan migrate:fresh --seed
 
-frontend:
+frontend-stop:
+	fuser -k 5173/tcp || exit 0
+
+frontend: frontend-stop
 	pnpm dev
