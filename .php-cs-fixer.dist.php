@@ -14,6 +14,7 @@ $rules = [
     'multiline_whitespace_before_semicolons' => ['strategy' => 'no_multi_line'],
     'no_unreachable_default_argument_value' => true,
     'not_operator_with_successor_space' => true,
+    'php_unit_test_class_requires_covers' => false,
     'psr_autoloading' => true,
     'trailing_comma_in_multiline' => ['elements' => ['arrays']],
     'yoda_style' => [
