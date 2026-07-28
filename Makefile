@@ -1,6 +1,6 @@
 COMPOSE ?= podman compose
 
-.PHONY: up down build shell phpstan php-cs-fixer migrate
+.PHONY: up down build shell phpstan php-cs-fixer migrate seed fresh
 
 phpstan:
 	composer run phpstan
@@ -22,6 +22,12 @@ shell:
 
 migrate:
 	$(COMPOSE) run --rm app php artisan migrate
+
+seed: migrate
+	$(COMPOSE) run --rm app php artisan db:seed
+
+fresh:
+	$(COMPOSE) run --rm app php artisan migrate:fresh --seed
 
 frontend:
 	pnpm dev
