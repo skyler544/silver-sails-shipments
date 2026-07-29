@@ -7,6 +7,10 @@
         password: '',
     });
 
+    const submit = () => {
+        form.post('/submit-login');
+    };
+
     // const submit = () => {
     // form.post(route('login'), {
     // onFinish: () => form.reset('password'),
@@ -18,7 +22,11 @@
     <Head title="Login" />
     <main class="flex min-h-screen flex-col items-center">
         <img :src="logoPath" class="h-auto w-100 max-w-full" />
-        <form class="login-form bg-blue-100 rounded-sm px-2 py-2" method="post">
+        <form
+            class="login-form bg-blue-100 rounded-sm px-2 py-2"
+            method="post"
+            @submit.prevent="submit"
+        >
             <div class="px-2 py-2">
                 <label class="text-primary-text block" for="username">Username</label>
                 <input id="username" v-model="form.username" required class="rounded-md bg-white" />
