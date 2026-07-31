@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@inertiajs/vite':
+        specifier: ^3.6.1
+        version: 3.6.1(axios@1.18.1)(vite@8.1.5(@types/node@22.20.1)(jiti@2.7.0))
       '@inertiajs/vue3':
         specifier: ^3.6.1
         version: 3.6.1(axios@1.18.1)(vue@3.5.40(typescript@6.0.3))
@@ -121,6 +124,11 @@ packages:
     peerDependenciesMeta:
       axios:
         optional: true
+
+  '@inertiajs/vite@3.6.1':
+    resolution: {integrity: sha512-Kd6OpBrs8AXkNX5ZQme2jfan531BjfqPu8aDGLPD6+cd1V7Wtsnpr9MhuPCYoasJ7bAEEz997KYjVhzHgZdTRg==}
+    peerDependencies:
+      vite: ^7.0.0 || ^8.0.0
 
   '@inertiajs/vue3@3.6.1':
     resolution: {integrity: sha512-7M76W7uw1DqxWR5O+OV7Yg23yITTDcRxuO7KCdQhI58rp9+OTv2BZId7ePSBmqahYOeXUZbTfZfVoS2O6/hijA==}
@@ -1262,6 +1270,14 @@ snapshots:
       laravel-precognition: 2.0.0(axios@1.18.1)
     optionalDependencies:
       axios: 1.18.1
+
+  '@inertiajs/vite@3.6.1(axios@1.18.1)(vite@8.1.5(@types/node@22.20.1)(jiti@2.7.0))':
+    dependencies:
+      '@inertiajs/core': 3.6.1(axios@1.18.1)
+      tinyglobby: 0.2.17
+      vite: 8.1.5(@types/node@22.20.1)(jiti@2.7.0)
+    transitivePeerDependencies:
+      - axios
 
   '@inertiajs/vue3@3.6.1(axios@1.18.1)(vue@3.5.40(typescript@6.0.3))':
     dependencies:
