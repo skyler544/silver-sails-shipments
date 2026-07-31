@@ -44,8 +44,7 @@ $finder = Finder::create()
         __DIR__.'/public/index.php',
     ]);
 
-return (new Config())
-    ->setUnsupportedPhpVersionAllowed(true)
+return new Config()
     ->setParallelConfig(ParallelConfigFactory::detect())
     ->setFinder($finder)
     ->setRules($rules)
