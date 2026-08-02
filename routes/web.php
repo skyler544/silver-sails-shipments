@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,5 +16,6 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function (): void {
-    Route::get('/admin', fn (): Response => Inertia::render('Admin'));
+    Route::get('/admin', [AdminController::class, 'show'])->name('admin');
+    Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.logout');
 });
