@@ -23,7 +23,7 @@
     <main class="flex min-h-screen flex-col items-center">
         <img :src="logoPath" class="h-auto w-100 max-w-full" />
         <form
-            class="login-form bg-blue-100 rounded-sm px-2 py-2"
+            class="login-form rounded-sm bg-blue-100 px-2 py-2"
             method="post"
             @submit.prevent="submit"
         >
@@ -36,7 +36,7 @@
                 <label class="text-primary-text block" for="password">Password</label>
                 <input id="password" v-model="form.password" required class="rounded-md bg-white" />
             </div>
-            <div class="px-2 py-2 flex flex-col">
+            <div class="flex flex-col px-2 py-2">
                 <button type="reset" class="rounded-md bg-gray-100 px-2 py-1 hover:bg-gray-200">
                     Cancel
                 </button>
