@@ -53,7 +53,7 @@ class AuthenticationTest extends TestCase
     }
 
     #[Test]
-    public function validCredentialsAuthenticateAndRedirectToAdmin(): void
+    public function validCredentialsAuthenticateAndRedirectToAdminArea(): void
     {
         $user = User::factory()->create([
             'username' => 'captain',
@@ -94,6 +94,32 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
 
+        $this->get('/admin')->assertRedirect('/login');
+    }
+
+    #[Test]
+    public function logoutRevokesAccessToAdminArea(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'captain',
+            'password' => Hash::make('correct-password'),
+        ]);
+
+        $response = $this
+            ->from('/login')
+            ->post('/login', [
+                'username' => 'captain',
+                'password' => 'correct-password',
+            ]);
+
+        $response->assertRedirect('/admin');
+        $this->assertAuthenticatedAs($user);
+
+        $this->get('/admin')->assertOk();
+
+        $response = $this->from('/admin')->delete('/admin/logout');
+        $response->assertRedirect('/login');
+        $this->assertGuest();
         $this->get('/admin')->assertRedirect('/login');
     }
 }
