@@ -18,18 +18,18 @@ class AuthenticationTest extends TestCase
     public function guestIsRedirectedToLoginFromAdmin(): void
     {
         $this->get('/admin')
-            ->assertRedirect('/login');
+            ->assertRedirect('/admin/login');
     }
 
     #[Test]
     public function usernameAndPasswordAreRequired(): void
     {
         $response = $this
-            ->from('/login')
-            ->post('/login', []);
+            ->from('/admin/login')
+            ->post('/admin/login', []);
 
         $response
-            ->assertRedirect('/login')
+            ->assertRedirect('/admin/login')
             ->assertSessionHasErrors(['username', 'password']);
 
         $this->assertGuest();
@@ -39,14 +39,14 @@ class AuthenticationTest extends TestCase
     public function credentialsMustBeStrings(): void
     {
         $response = $this
-            ->from('/login')
-            ->post('/login', [
+            ->from('/admin/login')
+            ->post('/admin/login', [
                 'username' => 127,
                 'password' => false,
             ]);
 
         $response
-            ->assertRedirect('/login')
+            ->assertRedirect('/admin/login')
             ->assertSessionHasErrors(['username', 'password']);
 
         $this->assertGuest();
@@ -61,8 +61,8 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response = $this
-            ->from('/login')
-            ->post('/login', [
+            ->from('/admin/login')
+            ->post('/admin/login', [
                 'username' => 'captain',
                 'password' => 'correct-password',
             ]);
@@ -82,19 +82,19 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response = $this
-            ->from('/login')
-            ->post('/login', [
+            ->from('/admin/login')
+            ->post('/admin/login', [
                 'username' => 'captain',
                 'password' => 'incorrect-password',
             ]);
 
         $response
-            ->assertRedirect('/login')
+            ->assertRedirect('/admin/login')
             ->assertSessionHasErrors(['credentials']);
 
         $this->assertGuest();
 
-        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/admin/login');
     }
 
     #[Test]
@@ -106,8 +106,8 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response = $this
-            ->from('/login')
-            ->post('/login', [
+            ->from('/admin/login')
+            ->post('/admin/login', [
                 'username' => 'captain',
                 'password' => 'correct-password',
             ]);
@@ -118,8 +118,8 @@ class AuthenticationTest extends TestCase
         $this->get('/admin')->assertOk();
 
         $response = $this->from('/admin')->delete('/admin/logout');
-        $response->assertRedirect('/login');
+        $response->assertRedirect('/admin/login');
         $this->assertGuest();
-        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/admin/login');
     }
 }

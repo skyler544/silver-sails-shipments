@@ -8,7 +8,7 @@
     });
 
     const submit = () => {
-        form.post('/login');
+        form.post('/admin/login');
     };
 </script>
 
