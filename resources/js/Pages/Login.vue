@@ -10,12 +10,6 @@
     const submit = () => {
         form.post('/login');
     };
-
-    // const submit = () => {
-    // form.post(route('login'), {
-    // onFinish: () => form.reset('password'),
-    // });
-    // };
 </script>
 
 <template>
