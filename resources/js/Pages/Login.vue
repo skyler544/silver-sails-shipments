@@ -22,13 +22,27 @@
             @submit.prevent="submit"
         >
             <div class="px-2 py-2">
-                <label class="text-primary-text block" for="username">Username</label>
+                <label class="text-primary-text block" for="username" autocomplete="username">
+                    Username
+                </label>
                 <input id="username" v-model="form.username" required class="rounded-md bg-white" />
             </div>
 
             <div class="px-2 py-2">
-                <label class="text-primary-text block" for="password">Password</label>
-                <input id="password" v-model="form.password" required class="rounded-md bg-white" />
+                <label
+                    class="text-primary-text block"
+                    for="password"
+                    autocomplete="current-password"
+                >
+                    Password
+                </label>
+                <input
+                    id="password"
+                    type="password"
+                    v-model="form.password"
+                    required
+                    class="rounded-md bg-white"
+                />
             </div>
             <div class="flex flex-col px-2 py-2">
                 <button type="reset" class="rounded-md bg-gray-100 px-2 py-1 hover:bg-gray-200">
