@@ -7,9 +7,13 @@ RUN apt-get update \
     libpq-dev \
     unzip \
     && docker-php-ext-install pdo_pgsql \
+    && pecl install xdebug \
+    && docker-php-ext-enable xdebug \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/bin/composer
+
+COPY xdebug.ini /usr/local/etc/php/conf.d/99-xdebug.ini
 
 EXPOSE 8000
 

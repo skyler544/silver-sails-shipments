@@ -14,6 +14,8 @@ $rules = [
     'multiline_whitespace_before_semicolons' => ['strategy' => 'no_multi_line'],
     'no_unreachable_default_argument_value' => true,
     'not_operator_with_successor_space' => true,
+    'php_unit_internal_class' => false,
+    'php_unit_test_class_requires_covers' => false,
     'psr_autoloading' => true,
     'trailing_comma_in_multiline' => ['elements' => ['arrays']],
     'yoda_style' => [
@@ -42,8 +44,7 @@ $finder = Finder::create()
         __DIR__.'/public/index.php',
     ]);
 
-return (new Config())
-    ->setUnsupportedPhpVersionAllowed(true)
+return new Config()
     ->setParallelConfig(ParallelConfigFactory::detect())
     ->setFinder($finder)
     ->setRules($rules)
