@@ -10,6 +10,11 @@
     const submit = () => {
         form.post('/admin/login');
     };
+
+    const reset = () => {
+        form.reset();
+        form.clearErrors();
+    };
 </script>
 
 <template>
@@ -52,6 +57,7 @@
                     type="reset"
                     :disabled="form.processing"
                     class="rounded-md bg-gray-100 px-2 py-1 hover:bg-gray-200"
+                    @reset.prevent="reset"
                 >
                     Cancel
                 </button>
