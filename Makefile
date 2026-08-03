@@ -34,3 +34,6 @@ frontend-stop:
 
 frontend: frontend-stop
 	pnpm dev
+
+typecheck:
+	pnpm typecheck
