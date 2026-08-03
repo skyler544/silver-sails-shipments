@@ -25,6 +25,7 @@
             class="login-form rounded-sm bg-blue-100 px-2 py-2"
             method="post"
             @submit.prevent="submit"
+            @reset.prevent="reset"
         >
             <p v-if="form.errors.username" class="mt-1 text-sm text-red-700" role="alert">
                 {{ form.errors.username }}
@@ -57,9 +58,8 @@
                     type="reset"
                     :disabled="form.processing"
                     class="rounded-md bg-gray-100 px-2 py-1 hover:bg-gray-200"
-                    @reset.prevent="reset"
                 >
-                    Cancel
+                    Reset
                 </button>
                 <button
                     type="submit"
