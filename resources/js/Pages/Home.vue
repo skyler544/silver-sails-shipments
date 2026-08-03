@@ -6,7 +6,7 @@
 </script>
 
 <template>
-    <Head title="Login" />
+    <Head title="Home" />
     <main class="flex min-h-screen flex-col items-center">
         <img :src="logoPath" class="h-auto w-100 max-w-full" />
         <h1>{{ appName }}</h1>
