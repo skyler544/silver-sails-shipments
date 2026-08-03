@@ -12,13 +12,15 @@ A shipping tracker with a twist: all the couriers operate airships.
 - Laravel 13
 - Inertia.js 3
 - Vue 3
-- Vite 3
+- Vite 8
 
 ## Setup
 - Pull the repo
-- Run `composer install && pnpm install`
-- Run `podman build .`
+- Run `make setup`
 
 ## Usage
 - Run `make up`
 - Run `make frontend`
+
+## Verification
+- Run `make check`
