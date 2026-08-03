@@ -90,7 +90,7 @@ class AuthenticationTest extends TestCase
 
         $response
             ->assertRedirect('/admin/login')
-            ->assertSessionHasErrors(['credentials']);
+            ->assertSessionHasErrors(['username']);
 
         $this->assertGuest();
 

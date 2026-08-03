@@ -21,8 +21,8 @@
             method="post"
             @submit.prevent="submit"
         >
-            <p v-if="form.errors.credentials" class="mt-1 text-sm text-red-700" role="alert">
-                {{ form.errors.credentials }}
+            <p v-if="form.errors.username" class="mt-1 text-sm text-red-700" role="alert">
+                {{ form.errors.username }}
             </p>
 
             <div class="px-2 py-2">

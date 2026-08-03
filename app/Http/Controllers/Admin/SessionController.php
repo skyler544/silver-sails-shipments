@@ -30,7 +30,7 @@ class SessionController
             'password' => $credentials->password,
         ])) {
             throw ValidationException::withMessages([
-                'credentials' => 'The provided credentials are incorrect.',
+                'username' => 'The provided credentials are incorrect.',
             ]);
         }
 
