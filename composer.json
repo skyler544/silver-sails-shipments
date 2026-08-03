@@ -40,7 +40,6 @@
         "php-cs-fixer": "php-cs-fixer fix",
         "php-cs-fixer:check": "php-cs-fixer fix --dry-run --diff",
         "phpstan": "phpstan analyse",
-        "test": "phpunit --display-phpunit-deprecations tests",
         "test": ["@php artisan config:clear --ansi @no_additional_args", "@php artisan test"],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
