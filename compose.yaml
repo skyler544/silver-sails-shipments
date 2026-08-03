@@ -23,9 +23,9 @@ services:
         condition: service_healthy
     command: >
       sh -lc "
-        [ -f .env ] || cp .env.example .env &&
+        { [ -f .env ] || cp .env.example .env; } &&
         composer install &&
-        grep -q '^APP_KEY=base64:' .env || php artisan key:generate --force --no-interaction &&
+        { grep -q '^APP_KEY=base64:' .env || php artisan key:generate --force --no-interaction; } &&
         php artisan migrate --force &&
         php artisan serve --host=0.0.0.0 --port=8000
       "
