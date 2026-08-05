@@ -45,4 +45,19 @@ class CourierTest extends TestCase
         $response->assertCreated();
         self::assertDatabaseHas('couriers', ['code' => 'BSE']);
     }
+
+    #[Test]
+    public function nameAndCodeMustBeStrings(): void
+    {
+        $this->authenticate();
+
+        $response = $this
+            ->from('/')
+            ->post('/couriers', [
+                'name' => null,
+                'code' => 42,
+            ]);
+
+        $response->assertSessionHasErrors(['name', 'code']);
+    }
 }
