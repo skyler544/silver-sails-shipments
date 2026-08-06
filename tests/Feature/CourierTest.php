@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
-use Tests\Traits\AuthenticatesAsAdmin;
 
 class CourierTest extends TestCase
 {
     use RefreshDatabase;
-    use AuthenticatesAsAdmin;
 
     #[Test]
     public function guestIsUnableToPostCourier(): void
@@ -33,9 +32,10 @@ class CourierTest extends TestCase
     #[Test]
     public function adminIsAbleToPostCourier(): void
     {
-        $this->authenticate();
+        $this->actingAs(User::factory()->create());
 
         $response = $this
+
             ->from('/')
             ->post('/couriers', [
                 'name' => 'Blue Spruce Express',
@@ -49,7 +49,7 @@ class CourierTest extends TestCase
     #[Test]
     public function nameAndCodeMustBeStrings(): void
     {
-        $this->authenticate();
+        $this->actingAs(User::factory()->create());
 
         $response = $this
             ->from('/')
