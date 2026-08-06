@@ -14,6 +14,7 @@ return new class extends Migration {
             $table->string('name')->unique();
             $table->string('code')->unique();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
