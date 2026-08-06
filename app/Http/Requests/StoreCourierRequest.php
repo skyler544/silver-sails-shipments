@@ -9,7 +9,7 @@ use App\Helpers\TypeHelper;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StoreCourierRequest extends FormRequest
+final class StoreCourierRequest extends FormRequest
 {
     /**
      * @return array<string, array<mixed>|string|ValidationRule>

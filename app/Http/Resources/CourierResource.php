@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @mixin \App\Models\Courier */
-class CourierResource extends JsonResource
+final class CourierResource extends JsonResource
 {
     /** @return array<string, mixed> */
     public function toArray(Request $request): array

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-class LoginData
+final readonly class LoginData
 {
     public function __construct(
         public readonly string $username,

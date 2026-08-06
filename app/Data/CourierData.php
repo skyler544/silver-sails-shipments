@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-class CourierData
+final readonly class CourierData
 {
     public function __construct(
         public readonly string $name,
