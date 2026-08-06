@@ -10,7 +10,7 @@ use App\Services\CourierService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
-class CourierController
+final readonly class CourierController
 {
     public function __construct(
         private readonly CourierService $courierService
