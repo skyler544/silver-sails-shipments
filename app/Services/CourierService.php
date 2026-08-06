@@ -11,11 +11,9 @@ class CourierService
 {
     public function store(CourierData $data): Courier
     {
-        $courier = new Courier();
-        $courier->name = $data->name;
-        $courier->code = $data->code;
-        $courier->save();
-
-        return $courier;
+        return Courier::create([
+            'name' => $data->name,
+            'code' => $data->code,
+        ]);
     }
 }
