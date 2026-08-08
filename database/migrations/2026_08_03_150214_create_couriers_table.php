@@ -12,7 +12,7 @@ return new class extends Migration {
         Schema::create('couriers', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
-            $table->string('code')->unique();
+            $table->string('code', 5)->unique();
             $table->timestamps();
             $table->softDeletes();
         });
