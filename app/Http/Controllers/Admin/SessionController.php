@@ -12,10 +12,8 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class SessionController
+final readonly class SessionController
 {
-    public function __construct() {}
-
     public function show(): Response
     {
         return Inertia::render('Login');
